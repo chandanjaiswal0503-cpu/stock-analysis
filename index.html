@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PulseTrade | Real Time Stock Analysis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <aside class="sidebar" aria-label="Stock watchlist">
+      <div class="brand">
+        <div class="brand-mark">PT</div>
+        <div>
+          <p>PulseTrade</p>
+          <span>Live market lab</span>
+        </div>
+      </div>
+
+      <section class="panel search-panel">
+        <label for="stockSearch">Search stock</label>
+        <div class="search-box">
+          <span aria-hidden="true">/</span>
+          <input id="stockSearch" type="search" placeholder="AAPL, TSLA, INFY..." autocomplete="off">
+        </div>
+      </section>
+
+      <section class="panel watch-panel">
+        <div class="panel-title">
+          <h2>Watchlist</h2>
+          <span id="watchCount">8 assets</span>
+        </div>
+        <div class="watchlist" id="watchlist"></div>
+      </section>
+
+      <section class="panel sentiment-panel">
+        <div class="panel-title">
+          <h2>Market Pulse</h2>
+          <span id="pulseState">Neutral</span>
+        </div>
+        <div class="pulse-meter">
+          <div class="pulse-fill" id="pulseFill"></div>
+        </div>
+        <div class="pulse-labels">
+          <span>Fear</span>
+          <span>Greed</span>
+        </div>
+      </section>
+    </aside>
+
+    <section class="dashboard">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Real-time stock analysis dataset</p>
+          <h1 id="stockName">Apple Inc.</h1>
+        </div>
+        <div class="time-controls" aria-label="Time range">
+          <button class="range-btn active" data-range="30">1M</button>
+          <button class="range-btn" data-range="90">3M</button>
+          <button class="range-btn" data-range="180">6M</button>
+          <button class="range-btn" data-range="365">1Y</button>
+        </div>
+      </header>
+
+      <section class="hero-grid">
+        <article class="quote-card">
+          <div class="quote-top">
+            <div>
+              <span class="ticker" id="stockTicker">AAPL</span>
+              <h2 id="stockPrice">$189.84</h2>
+            </div>
+            <div class="signal-badge" id="stockSignal">Buy</div>
+          </div>
+          <p class="change" id="stockChange">+1.28% today</p>
+          <div class="spark-wrap">
+            <canvas id="sparkCanvas" width="420" height="140"></canvas>
+          </div>
+        </article>
+
+        <article class="glass-card forecast-card">
+          <span class="metric-label">AI Forecast</span>
+          <strong id="forecastValue">+4.8%</strong>
+          <p id="forecastText">Momentum favors upside with medium volatility.</p>
+          <div class="forecast-bars" id="forecastBars"></div>
+        </article>
+
+        <article class="glass-card risk-card">
+          <span class="metric-label">Risk Score</span>
+          <div class="risk-ring" id="riskRing">
+            <span id="riskScore">42</span>
+          </div>
+          <p id="riskText">Balanced risk profile</p>
+        </article>
+      </section>
+
+      <section class="chart-panel">
+        <div class="chart-header">
+          <div>
+            <h2>Price Action</h2>
+            <p id="chartSubhead">Candles, moving average and volume simulation</p>
+          </div>
+          <div class="chart-tools">
+            <button class="tool-btn active" data-indicator="ma">MA</button>
+            <button class="tool-btn active" data-indicator="volume">VOL</button>
+            <button class="tool-btn" data-indicator="forecast">FCST</button>
+          </div>
+        </div>
+        <canvas id="mainChart" width="1200" height="560" aria-label="Interactive stock chart"></canvas>
+        <div class="tooltip" id="chartTooltip"></div>
+      </section>
+
+      <section class="analytics-grid">
+        <article class="data-panel">
+          <div class="panel-title">
+            <h2>Key Metrics</h2>
+            <span id="metricDate">Live</span>
+          </div>
+          <div class="metric-grid" id="metricGrid"></div>
+        </article>
+
+        <article class="data-panel">
+          <div class="panel-title">
+            <h2>Analysis Feed</h2>
+            <span>Smart events</span>
+          </div>
+          <div class="feed" id="analysisFeed"></div>
+        </article>
+      </section>
+
+      <section class="data-panel dsa-panel">
+        <div class="panel-title">
+          <h2>DSA Stock Ranking</h2>
+          <span>Heap + Sorting</span>
+        </div>
+        <div class="dsa-grid" id="dsaBoard"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
